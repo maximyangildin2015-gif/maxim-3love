@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Яна, прости меня — от Максима</title>
+  <meta name="description" content="Любовное послание и извинения для дорогой Яны от Максима." />
+  <meta name="theme-color" content="#ff6b9e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --card: #ffffff;
+      --ink: #2a2a2a;
+      --accent: #ff6b9e;
+      --accent-2: #ffa6c7;
+      --muted: #7a7a7a;
+      --ring: rgba(255,107,158,.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 10% -10%, #ffe3ee, transparent 60%),
+                  radial-gradient(1200px 800px at 100% 10%, #ffeef5, transparent 60%),
+                  var(--bg);
+      color: var(--ink);
+      font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial, 'Playfair Display', sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    header {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 64px 16px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 6vw, 56px);
+      margin: 0 0 12px;
+      letter-spacing: .5px;
+      color: #b0144a;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: clamp(14px, 2.5vw, 18px);
+      color: var(--muted);
+      max-width: 600px;
+    }
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 14px;
+      border: 1px solid var(--ring);
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(6px);
+      border-radius: 999px;
+      font-size: 14px;
+      color: #b0144a;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 20px rgba(255, 107, 158, .12);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(255, 107, 158, .15), 0 6px 16px rgba(0,0,0,.06);
+      border: 1px solid rgba(255,255,255,.6);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: 1.1fr .9fr;
+        gap: 24px;
+      }
+    }
+    .letter h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #b0144a;
+    }
+    .letter p {
+      margin: 16px 0;
+      font-size: 16px;
+    }
+    .sign {
+      margin-top: 24px;
+      color: #b0144a;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 18px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px; 
+      letter-spacing: .3px;
+      padding: 6px 10px; 
+      border-radius: 999px;
+      background: #fff0f6; 
+      color: #b0144a; 
+      border: 1px dashed #ffc1d7;
+      margin-bottom: 12px;
+    }
+    .gallery {
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 10px; 
+      margin-top: 8px;
+    }
+    .gallery img {
+      width: 100%; 
+      height: 180px; 
+      object-fit: cover; 
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .gallery img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 24px rgba(0,0,0,.1);
+    }
+    .section { 
+      margin-top: 26px; 
+    }
+    .section ul {
+      padding-left: 20px;
+    }
+    .section li {
+      margin: 12px 0;
+      list-style-type: none;
+      position: relative;
+      padding-left: 24px;
+    }
+    .section li:before {
+      content: "❤";
+      position: absolute;
+      left: 0;
+      color: #ff6b9e;
+    }
+    footer { 
+      text-align: center; 
+      color: var(--muted); 
+      padding: 28px 14px 64px; 
+      font-size: 13px; 
+    }
+
+    /* Анимация сердечек */
+    .hearts { 
+      pointer-events: none; 
+      position: fixed; 
+      inset: 0; 
+      overflow: hidden; 
+      z-index: 0; 
+    }
+    .heart { 
+      position: absolute; 
+      font-size: 16px; 
+      opacity: .75; 
+      animation: floatUp linear forwards; 
+      color: #ff6b9e;
+    }
+    @keyframes floatUp {
+       0% { transform: translateY(0) translateX(0) scale(.8); opacity: .0; }
+       10%{ opacity: .8; }
+       100% { transform: translateY(-120vh) translateX(var(--dx)) scale(1.2); opacity: 0; }
+    }
+    header, .container { position: relative; z-index: 1; }
+
+    /* Модальное окно для фото */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      overflow: auto;
+    }
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 90%;
+      margin-top: 5vh;
+      border-radius: 8px;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* Стили для списка песен */
+    .song-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 16px;
+    }
+    .song-list li {
+      position: relative;
+      padding: 8px 0;
+      margin: 12px 0;
+    }
+    .song-title {
+      position: relative;
+      z-index: 2;
+      padding-right: 10px;
+      background: var(--card);
+    }
+    .song-line {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #ff6b9e 30%, #ff6b9e 70%, transparent 100%);
+      opacity: 0.3;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <header class="container">
+    <div class="badge">💌 Любовное послание</div>
+    <h1 class="title">Дорогая Яна, прости меня</h1>
+    <p class="subtitle">Это маленький сайт только для тебя. Я хочу, чтобы ты улыбнулась, почувствовала мою любовь и знала: я ценю тебя каждую секунду.</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card letter">
+      <h2>Моё письмо</h2>
+      <p>Яна, я очень сожалею о том, что тебя огорчил. Я был неправ и хочу это исправить. Ты — самый важный человек в моей жизни, и я сделаю всё, чтобы ты вновь почувствовала себя любимой и спокойной рядом со мной.</p>
+      <p>Каждый день с тобой — это подарок, который я не ценю так, как должен. Ты заслуживаешь самого лучшего, и я хочу стать тем, кто даст тебе это. Мои слова могут звучать пусто сейчас, но я докажу их своими действиями.</p>
+      <p>Спасибо за твоё терпение и тепло. Я верю, что мы справимся со всем вместе. Пожалуйста, дай мне шанс стать лучше для тебя.</p>
+      <p class="sign">С бесконечной любовью, Максим</p>
+    </section>
+
+    <aside class="card">
+      <div class="pill">Наши счастливые моменты</div>
+      <div class="gallery" id="gallery">
+        <img src="https://i.ibb.co/MyXgnzSR/photo1.jpg" alt="Наш особенный момент">
+        <img src="https://i.ibb.co/n2BBt1S/photo2.jpg" alt="Совместное путешествие">
+        <img src="https://i.ibb.co/Sw8tDPV4/photo3.jpg" alt="Романтический вечер">
+        <img src="https://i.ibb.co/p6qJcx4K/photo4.jpg" alt="Праздник вместе">
+        <img src="https://i.ibb.co/KczxPzbB/photo5.jpg" alt="Теплые объятия">
+        <img src="https://i.ibb.co/xqncpJqR/photo6.jpg" alt="Наши улыбки">
+      </div>
+    </aside>
+
+    <section class="card section">
+      <div class="pill">Мои обещания тебе</div>
+      <ul>
+        <li>Быть более внимательным к твоим чувствам и потребностям</li>
+        <li>Находить больше времени для нас двоих — без телефонов и отвлечений</li>
+        <li>Чаще говорить "люблю", "спасибо" и "ты прекрасна"</li>
+        <li>Обнимать тебя крепче и дольше каждый день</li>
+        <li>Работать над собой, чтобы стать лучше для тебя</li>
+        <li>Никогда не повторять ошибок, которые тебя огорчают</li>
+      </ul>
+    </section>
+
+    <section class="card section">
+      <div class="pill">Наши любимые песни</div>
+      <div style="margin-top: 16px;">
+        <p>Эти песни — саундтрек наших чувств:</p>
+        <ul class="song-list">
+          <li>
+            <span class="song-title">Pyrokinesis и МУККА - Днями-ночами</span>
+            <div class="song-line"></div>
+          </li>
+          <li>
+            <span class="song-title">Светлана Валерьевна Владимирская - Мальчик мой</span>
+            <div class="song-line"></div>
+          </li>
+          <li>
+            <span class="song-title">Cupsize - я целую тебя</span>
+            <div class="song-line"></div>
+          </li>
+        </ul>
+        <p style="margin-top: 20px; font-style: italic; color: #b0144a;">
+          "Когда играет 'Днями-ночами', я всегда представляю нас..."
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <footer>
+    Создано с любовью специально для тебя ❤<br>
+    © Максим, 2023
+  </footer>
+
+  <script>
+    // Анимация сердечек
+    function createHearts() {
+      const heartsContainer = document.getElementById('hearts');
+      const colors = ['#ff6b9e', '#ff8fab', '#ffb3c6', '#ffc2d1'];
+      
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.classList.add('heart');
+          heart.innerHTML = '❤';
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.top = Math.random() * 100 + 'vh';
+          heart.style.fontSize = (Math.random() * 10 + 12) + 'px';
+          heart.style.opacity = Math.random() * 0.5 + 0.3;
+          heart.style.setProperty('--dx', (Math.random() * 100 - 50) + 'px');
+          heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+          heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+          
+          heartsContainer.appendChild(heart);
+          
+          setTimeout(() => {
+            heart.remove();
+          }, 10000);
+        }, i * 300);
+      }
+    }
+    
+    // Запускаем анимацию сердечек каждые 3 секунды
+    createHearts();
+    setInterval(createHearts, 3000);
+    
+    // Модальное окно для фотографий
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImage");
+    const closeBtn = document.getElementsByClassName("close")[0];
+    const galleryImages = document.querySelectorAll('.gallery img');
+    
+    galleryImages.forEach(img => {
+      img.onclick = function() {
+        modal.style.display = "block";
+        modalImg.src = this.src;
+        modalImg.alt = this.alt;
+      }
+    });
+    
+    closeBtn.onclick = function() { 
+      modal.style.display = "none";
+    }
+    
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+    
+    // Добавляем эффект при загрузке страницы
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, index * 200);
+      });
+    });
+  </script>
+</body>
+</html>
